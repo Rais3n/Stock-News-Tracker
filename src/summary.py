@@ -64,7 +64,9 @@ def ticker_summary(
         {"role": "system", "content": SUMMARY_SYSTEM_PROMPT},
         {"role": "user", "content": f"Ticker: {ticker}\n\n{content}"},
     ]
-    summary = ask_llm(messages, model, openrouter_key)
+    summary = ask_llm(messages, model, openrouter_key).get("content")
+    if not summary:
+        raise RuntimeError(f"Model {model} returned an empty answer")
     result = TickerSummary(
         ticker=ticker,
         summary=summary,

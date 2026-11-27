@@ -5,7 +5,7 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_SECONDS = 30
 
 
-def ask_llm(messages: list[dict], model: str, api_key: str) -> str:
+def ask_llm(messages: list[dict], model: str, api_key: str) -> dict:
     payload = {
         "model": model,
         "messages": messages,
@@ -21,7 +21,7 @@ def ask_llm(messages: list[dict], model: str, api_key: str) -> str:
         )
         response.raise_for_status()
         data = response.json()
-        content = data["choices"][0]["message"].get("content")
+        message = data["choices"][0]["message"]
     except requests.exceptions.Timeout as e:
         raise RuntimeError(
             f"OpenRouter did not respond within {TIMEOUT_SECONDS} seconds (model: {model})"
@@ -40,6 +40,4 @@ def ask_llm(messages: list[dict], model: str, api_key: str) -> str:
         raise RuntimeError(
             f"Unexpected response format from OpenRouter (model: {model}, {type(e).__name__})"
         ) from e
-    if not content:
-        raise RuntimeError(f"Model {model} returned an empty answer")
-    return content
+    return message
