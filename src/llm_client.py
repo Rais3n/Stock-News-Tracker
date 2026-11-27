@@ -5,13 +5,15 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_SECONDS = 30
 
 
-def ask_llm(messages: list[dict], model: str, api_key: str) -> dict:
+def ask_llm(messages: list[dict], model: str, api_key: str, tools: list[dict] | None = None) -> dict:
     payload = {
         "model": model,
         "messages": messages,
         "max_tokens": 1000,
         "reasoning": {"max_tokens": 200},
     }
+    if tools is not None:
+        payload["tools"] = tools
     try:
         response = requests.post(
             url=OPENROUTER_URL,
