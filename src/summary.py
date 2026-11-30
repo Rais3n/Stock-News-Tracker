@@ -1,15 +1,11 @@
-import time
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime
 
-
-from src.ingestion import ingest
-from rag.qdrant_store import QdrantStore
-from app.models import TickerSummary, Source
 from app.exceptions import ArticlesNotFoundError
+from app.models import Source, TickerSummary
+from rag.qdrant_store import QdrantStore
+from src.cache import ensure_fresh_news
 from src.llm_client import ask_llm
 
-CACHE: dict[str, float] = {}
-CACHE_TTL_SECONDS = 3600
 SUMMARY_SYSTEM_PROMPT = (
     "You are a financial news analyst. "
     "You will receive a list of news articles about one stock ticker. "
@@ -27,18 +23,8 @@ SUMMARY_SYSTEM_PROMPT = (
 def ticker_summary(
     qdrant: QdrantStore, ticker: str, finnhub_key: str, openrouter_key: str, model: str
 ) -> TickerSummary:
-    timestamp = time.time()
-    now = datetime.now(timezone.utc)
-    if timestamp - CACHE.get(ticker, 0) > CACHE_TTL_SECONDS:
-        week_ago = (now - timedelta(days=7)).strftime("%Y-%m-%d")
-        ingest(
-            qdrant,
-            ticker,
-            date_from=week_ago,
-            date_to=now.strftime("%Y-%m-%d"),
-            api_key=finnhub_key,
-        )
-        CACHE[ticker] = timestamp
+    ensure_fresh_news(qdrant, ticker, finnhub_key)
+    now = datetime.now(UTC)
     records = qdrant.get_by_ticker(ticker, limit=15)
     if not records:
         raise ArticlesNotFoundError(
@@ -56,7 +42,7 @@ def ticker_summary(
             )
         )
         text.append(
-            f"[{datetime.fromtimestamp(date, tz=timezone.utc).strftime('%Y-%m-%d')}] "
+            f"[{datetime.fromtimestamp(date, tz=UTC).strftime('%Y-%m-%d')}] "
             + record.payload["text"]
         )
     content = "\n".join(text)
