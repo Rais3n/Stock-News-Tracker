@@ -34,3 +34,9 @@ def get_company_news(
     }
     url = "https://finnhub.io/api/v1/company-news"
     return request_finnhub(url, api_key, params)
+
+
+def fetch_quote(ticker: str, api_key: str) -> dict:
+    url = "https://finnhub.io/api/v1/quote"
+    params = {"symbol": ticker}
+    return request_finnhub(url, api_key, params)
