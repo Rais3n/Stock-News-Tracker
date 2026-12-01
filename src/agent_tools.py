@@ -1,7 +1,8 @@
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 
-from src.cache import ensure_fresh_news
 from rag.qdrant_store import QdrantStore
+from src.api_client import fetch_quote
+from src.cache import ensure_fresh_news
 
 
 def search_news(
@@ -21,3 +22,24 @@ def search_news(
             }
         )
     return articles_info
+
+
+def get_quote(finnhub_key: str, ticker: str) -> dict:
+    ticker = ticker.strip().upper()
+    quote = fetch_quote(ticker, finnhub_key)
+    if quote["c"] == 0:
+        return {
+            "error": f"No quote found for ticker {ticker}. Check if the ticker is correct."
+        }
+    return {
+        "current_price": quote["c"],
+        "change": quote["d"],
+        "change_percent": quote["dp"],
+        "high": quote["h"],
+        "low": quote["l"],
+        "open": quote["o"],
+        "previous_close": quote["pc"],
+        "quote_time": datetime.fromtimestamp(quote["t"], tz=UTC).strftime(
+            "%Y-%m-%d %H:%M UTC"
+        ),
+    }
