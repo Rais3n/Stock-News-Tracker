@@ -34,7 +34,7 @@ def second_news() -> dict:
     }
 
 
-def test_format_correct_input(valid_news):
+def test_maps_finnhub_fields_to_article(valid_news):
     result = format_news([valid_news], "AAPL")
     assert len(result) == 1
     assert result[0] == Article(
@@ -64,13 +64,13 @@ def test_drop_article_with_missing_field(valid_news, second_news, field):
 
 
 @pytest.mark.parametrize("headline", ["", "      "])
-def test_drop_article_with_empty_headline(second_news, headline):
+def test_drop_article_with_blank_headline(second_news, headline):
     second_news["headline"] = headline
     assert format_news([second_news], "AAPL") == []
 
 
 @pytest.mark.parametrize("url", ["", "      "])
-def test_drop_article_with_empty_string_url(valid_news, second_news, url):
+def test_drop_article_with_blank_url(valid_news, second_news, url):
     second_news["url"] = url
     result = format_news([valid_news, second_news], "AAPL")
     assert len(result) == 1
