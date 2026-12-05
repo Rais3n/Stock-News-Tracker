@@ -5,8 +5,13 @@ from src.llm_client import ask_llm
 MAX_ITERATIONS = 5
 
 
-def ask_with_tools(prompt: str, model: str, api_key: str, tools: dict) -> str:
-    history = [{"role": "user", "content": prompt}]
+def ask_with_tools(
+    prompt: str, model: str, api_key: str, tools: dict, system_prompt: str | None = None
+) -> str:
+    history = []
+    if system_prompt:
+        history.append({"role": "system", "content": system_prompt})
+    history.append({"role": "user", "content": prompt})
     for _ in range(MAX_ITERATIONS):
         message = ask_llm(history, model, api_key, tools["descriptions"])
         answer = message.get("content")

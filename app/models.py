@@ -1,5 +1,6 @@
-from pydantic import BaseModel
 from datetime import datetime
+
+from pydantic import BaseModel, Field
 
 
 class Article(BaseModel):
@@ -30,4 +31,13 @@ class TickerSummary(BaseModel):
     ticker: str
     summary: str
     sources: list[Source]
+    generated_at: datetime
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=400)
+
+
+class AskResponse(BaseModel):
+    answer: str
     generated_at: datetime
