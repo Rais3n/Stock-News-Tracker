@@ -67,3 +67,11 @@ def test_drop_article_with_missing_field(valid_news, second_news, field):
 def test_drop_article_with_empty_headline(second_news, headline):
     second_news["headline"] = headline
     assert format_news([second_news], "AAPL") == []
+
+
+@pytest.mark.parametrize("url", ["", "      "])
+def test_drop_article_with_empty_string_url(valid_news, second_news, url):
+    second_news["url"] = url
+    result = format_news([valid_news, second_news], "AAPL")
+    assert len(result) == 1
+    assert result[0].id == valid_news["id"]

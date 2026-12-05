@@ -9,7 +9,7 @@ class Article(BaseModel):
     summary: str = ""
     headline: str = ""
     publish_timestamp: int
-    url: str
+    url: str = Field(min_length=1)
     source: str = ""
 
     @property
