@@ -1,4 +1,4 @@
-import os 
+import os
 
 
 def load_api_key(name: str) -> str:

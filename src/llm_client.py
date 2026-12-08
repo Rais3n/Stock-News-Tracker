@@ -1,11 +1,12 @@
 import requests
 
-
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_SECONDS = 30
 
 
-def ask_llm(messages: list[dict], model: str, api_key: str, tools: list[dict] | None = None) -> dict:
+def ask_llm(
+    messages: list[dict], model: str, api_key: str, tools: list[dict] | None = None
+) -> dict:
     payload = {
         "model": model,
         "messages": messages,
