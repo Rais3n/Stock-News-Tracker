@@ -2,16 +2,18 @@ from typing import Any
 
 import requests
 
+TIMEOUT_SECONDS = 5
+
 
 def request_finnhub(url: str, api_key: str, params: dict) -> Any:
     try:
         data = requests.get(
-            url, timeout=5.0, params=params, headers={"X-Finnhub-Token": api_key}
+            url, timeout=TIMEOUT_SECONDS, params=params, headers={"X-Finnhub-Token": api_key}
         )
         data.raise_for_status()
         return data.json()
     except requests.exceptions.Timeout as e:
-        raise RuntimeError(f"Finnhub did not respond within 5 seconds ({url})") from e
+        raise RuntimeError(f"Finnhub did not respond within {TIMEOUT_SECONDS} seconds ({url})") from e
     except requests.exceptions.HTTPError as e:
         raise RuntimeError(
             f"Finnhub returned HTTP {e.response.status_code} ({url})"

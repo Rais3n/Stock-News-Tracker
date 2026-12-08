@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from src.api_client import request_finnhub
+from src.api_client import request_finnhub, TIMEOUT_SECONDS
 
 FAKE_QUOTE = {
     "c": 189.5,
@@ -50,7 +50,7 @@ def test_timeout_raises_runtime_error(monkeypatch):
         raise requests.exceptions.Timeout
 
     monkeypatch.setattr(requests, "get", fake_get)
-    with pytest.raises(RuntimeError, match="5 seconds"):
+    with pytest.raises(RuntimeError, match=f"{TIMEOUT_SECONDS} seconds"):
         request_finnhub(URL_QUOTE, api_key="APIKEY123", params=FAKE_PARAMS)
 
 
