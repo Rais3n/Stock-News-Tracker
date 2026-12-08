@@ -1,6 +1,5 @@
 import requests
 
-
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 TIMEOUT_SECONDS = 30
 

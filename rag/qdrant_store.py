@@ -1,12 +1,19 @@
-import numpy as np
 import uuid
 from collections import defaultdict
 
-
+import numpy as np
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct, Record, PayloadSchemaType, ScoredPoint
-from rag.embeddings import create_embedding
+from qdrant_client.models import (
+    Distance,
+    PayloadSchemaType,
+    PointStruct,
+    Record,
+    ScoredPoint,
+    VectorParams,
+)
+
 from app.models import Article
+from rag.embeddings import create_embedding
 
 
 class QdrantStore:

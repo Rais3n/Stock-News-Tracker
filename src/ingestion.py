@@ -1,5 +1,5 @@
-from src.orchestrator import clean_news_orchestrator
 from rag.qdrant_store import QdrantStore
+from src.orchestrator import clean_news_orchestrator
 
 
 def ingest(

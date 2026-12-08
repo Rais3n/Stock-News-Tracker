@@ -1,5 +1,6 @@
 from .user_db_model import User
 
+
 class UserRepository:
 
     def __init__(self, db):

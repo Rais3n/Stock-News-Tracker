@@ -1,7 +1,7 @@
 import pytest
 import requests
 
-from src.api_client import request_finnhub, TIMEOUT_SECONDS
+from src.api_client import TIMEOUT_SECONDS, request_finnhub
 
 FAKE_QUOTE = {
     "c": 189.5,
