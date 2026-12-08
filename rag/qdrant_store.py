@@ -5,7 +5,6 @@ from collections import defaultdict
 
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, VectorParams, PointStruct, Record, PayloadSchemaType, ScoredPoint
-from rag.chunker import create_chunks
 from rag.embeddings import create_embedding
 from app.models import Article
 
