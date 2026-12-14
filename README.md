@@ -107,3 +107,23 @@ pip install -r requirements-dev.txt
 ```
 - Run tests: `python -m pytest`
 - Lint and format: `ruff check .` and `ruff format .`
+
+## Limitations
+
+- Finnhub returns at most 250 articles per request and silently cuts off the rest, so the oldest news from the 7-day window is not saved to the database.
+- The news freshness cache lives only in memory and is cleared on restart, so the first request after a restart always calls Finnhub.
+- `/summary/{ticker}` uses the 15 latest articles. For big tickers (NVDA, AAPL) this covers only the last few hours, not the whole week.
+- `/ask` search has no date filter, so answers may be based on old articles.
+- Auth is not finished yet. On a fresh clone, `/register` may return `500` because the database tables are not created.
+
+## Who did what
+
+- **Patryk** – chose the tech for search (Finnhub, bge-m3, Qdrant), wrote the first version of the embedding and Qdrant setup, user registration and login (in progress)
+- **Emanuel** – everything else:
+  - Finnhub client: fetching, validating and cleaning news
+  - storing articles in Qdrant with semantic deduplication, search by ticker and by question
+  - news cache so the app does not call Finnhub on every request
+  - `/summary`: LLM summary of the latest news with sources
+  - `/ask`: agent with tool calling (news search, live stock quote)
+  - error handling, tests, docker-compose, README
+  
