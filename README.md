@@ -78,7 +78,9 @@ Interactive API docs are available at `http://127.0.0.1:8000/docs`:
    - Windows (PowerShell): `Copy-Item .env.example .env`
    - Linux / macOS: `cp .env.example .env`
 
-   Then open `.env` and replace `your_api_key` with your Finnhub and OpenRouter keys.
+   Then open `.env` and replace `your_api_key` with your own keys:
+   - `FINNHUB_API_KEY` (about 30 seconds): sign up at https://finnhub.io/register. It is free, and the key is shown on your dashboard right after signing up.
+   - `OPENROUTER_API_KEY` (about 1 minute): sign up at https://openrouter.ai and create a key on the Keys page. Free models need no payment method, so you can skip that step. The key is shown only once, so copy it right away. Without a card added, nothing can be charged.
 7. Start the server:
    ```bash
    python -m uvicorn main:app
