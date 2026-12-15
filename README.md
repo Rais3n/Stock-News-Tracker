@@ -30,6 +30,10 @@ flowchart LR
 - `POST /ask` - Answers a question about stocks. The agent can use two tools: semantic search over the stored news and a live price quote from Finnhub.
 - `POST /register`, `POST /login` - User accounts. In progress.
 
+Interactive API docs are available at `http://127.0.0.1:8000/docs`:
+
+![API docs](docs/swagger.png)
+
 ## Tech stack
 - **Language:** Python 3.12+
 - **API:** FastAPI, uvicorn
