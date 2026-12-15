@@ -35,7 +35,10 @@ ASK_SYSTEM_PROMPT = (
 )
 logger = logging.getLogger(__name__)
 
-app = FastAPI()
+app = FastAPI(
+    title="Stock News Tracker",
+    description="Fetches stock news from Finnhub, stores it in a vector database and answers questions about it with an LLM.",
+)
 app.include_router(router)
 
 qdrant = QdrantStore()
