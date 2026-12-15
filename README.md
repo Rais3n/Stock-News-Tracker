@@ -6,6 +6,25 @@ SNT collects company news from Finnhub, stores it in a Qdrant vector database an
 - `/summary` turns the latest articles into a short AI summary with a list of sources.
 - `/ask` runs an AI agent with tool calling: the model decides when to search the stored news and when to fetch the current stock price.
 
+## How it works
+
+```mermaid
+flowchart LR
+    S["GET /summary/{ticker}"] --> R{"News older<br/>than 1 h?"}
+    A["POST /ask<br/>(LLM agent)"] -->|"search_news"| R
+    A -->|"get_quote"| Q["Finnhub quote"]
+
+    R -->|"yes"| F["Finnhub news<br/>(last 7 days)"]
+    F --> P["Validate, clean,<br/>deduplicate"]
+    P --> E["bge-m3<br/>embeddings"]
+    E --> D[("Qdrant")]
+    R -->|"no"| D
+
+    D -->|"/summary: 15 latest"| L["LLM summary<br/>+ sources"]
+    D -->|"/ask: search by question"| AA["Agent answer"]
+    Q --> AA
+```
+
 ## Endpoints
 - `GET /summary/{ticker}` - Summarizes the latest news for the ticker (up to 15 most recent articles from the last 7 days) and returns the sources (headline, link, date).
 - `POST /ask` - Answers a question about stocks. The agent can use two tools: semantic search over the stored news and a live price quote from Finnhub.
