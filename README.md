@@ -35,7 +35,7 @@ Interactive API docs are available at `http://127.0.0.1:8000/docs`:
 ![API docs](docs/swagger.png)
 
 ## Tech stack
-- **Language:** Python 3.12+
+- **Language:** Python 3.12
 - **API:** FastAPI, uvicorn
 - **Data validation:** Pydantic
 - **Vector database:** Qdrant (Docker)
@@ -48,7 +48,7 @@ Interactive API docs are available at `http://127.0.0.1:8000/docs`:
 ## Getting started
 
 ### Requirements
-- Python 3.12+
+- Python 3.12
 - Docker
 - Free Finnhub and OpenRouter API keys
 
@@ -69,6 +69,7 @@ Interactive API docs are available at `http://127.0.0.1:8000/docs`:
    ```bash
    pip install -r requirements.txt
    ```
+   The first installation downloads large packages (e.g. torch), so it may take a while.
    To run tests and the linter, install `requirements-dev.txt` instead (see [Development](#development)).
 5. Start Docker and run Qdrant:
    ```bash
@@ -139,12 +140,12 @@ pip install -r requirements-dev.txt
 - The news freshness cache lives only in memory and is cleared on restart, so the first request after a restart always calls Finnhub.
 - `/summary/{ticker}` uses the 15 latest articles. For big tickers (NVDA, AAPL) this covers only the last few hours, not the whole week.
 - `/ask` search has no date filter, so answers may be based on old articles.
-- Auth is not finished yet. On a fresh clone, `/register` may return `500` because the database tables are not created.
+- Auth is not finished yet. On a fresh clone, `/register` returns `500` because the database tables are not created.
 
 ## Who did what
 
-- **Patryk** – chose the tech for search (Finnhub, bge-m3, Qdrant), wrote the first version of the embedding and Qdrant setup, user registration and login (in progress)
-- **Emanuel** – everything else:
+- **Patryk**: chose the tech for search (Finnhub, bge-m3, Qdrant), wrote the first version of the embedding and Qdrant setup, user registration and login (in progress)
+- **Emanuel**:
   - Finnhub client: fetching, validating and cleaning news
   - storing articles in Qdrant with semantic deduplication, search by ticker and by question
   - news cache so the app does not call Finnhub on every request
