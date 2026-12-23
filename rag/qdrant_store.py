@@ -78,7 +78,6 @@ class QdrantStore:
                 scroll_filter=params,
                 order_by={"key": "publish_timestamp", "direction": "desc"},
                 limit=limit,
-                with_vectors=True,
                 with_payload=True,
             )
             all_records.extend(records)
@@ -104,23 +103,3 @@ class QdrantStore:
     @staticmethod
     def make_point_id(article_id: int, ticker: str) -> uuid.UUID:
         return uuid.uuid5(uuid.NAMESPACE_URL, f"{ticker}:{article_id}")
-
-    @staticmethod
-    def filter_by_threshold(
-        records: list[Record], threshold: float = 0.6
-    ) -> list[dict]:
-        accepted_records: list[dict] = []
-        accepted_vectors: defaultdict[str, list[np.ndarray]] = defaultdict(list)
-        for record in records:
-            current_vector = np.array(record.vector, dtype=np.float32)
-            current_ticker = record.payload.get("ticker", "") if record.payload else ""
-            is_duplicate = False
-            for vector in accepted_vectors[current_ticker]:
-                similarity = float(np.dot(current_vector, vector))
-                if similarity >= threshold:
-                    is_duplicate = True
-                    break
-            if not is_duplicate:
-                accepted_records.append(record.payload)
-                accepted_vectors[current_ticker].append(current_vector)
-        return accepted_records
